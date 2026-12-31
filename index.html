@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Home Manager</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -56,8 +56,24 @@ h1,h2,h3{font-family:'Lora',serif}
 .topbar-sep{color:var(--border);font-size:16px}
 
 /* CONTENT */
-.app-content{flex:1;padding:28px 24px;max-width:680px;margin:0 auto;width:100%}
-.welcome-block{margin-bottom:32px}
+.app-content{flex:1;padding:28px 24px calc(96px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto;width:100%}
+.welcome-block{margin-bottom:32px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.welcome-block>div{min-width:0;overflow-wrap:anywhere}
+.household-btn{display:flex;align-items:center;gap:6px;flex-shrink:0;background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:7px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--bark);cursor:pointer}
+.household-btn:hover{border-color:var(--bark-light)}
+.household-btn svg{width:18px;height:18px;fill:currentColor}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:var(--card-bg);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;padding:10px 4px 8px;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);cursor:pointer}
+.nav-btn svg{width:24px;height:24px;fill:currentColor}
+.nav-btn.active{color:var(--terracotta);font-weight:500}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--parchment);border-radius:12px;padding:4px;margin-bottom:20px}
+.tab{flex:1;background:none;border:none;border-radius:9px;padding:9px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--muted);cursor:pointer}
+.tab.active{background:var(--card-bg);color:var(--bark);font-weight:500}
+.task-info .task-cat{display:block;font-size:11px;margin-bottom:2px}
 .welcome-block .greeting{font-size:1.05rem;color:var(--muted);margin-bottom:4px}
 .welcome-block h2{font-size:1.9rem;color:var(--bark)}
 .welcome-block .address-pill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted);background:var(--parchment);border-radius:20px;padding:4px 12px}
@@ -71,8 +87,6 @@ h1,h2,h3{font-family:'Lora',serif}
 .tile-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
 .tile-icon.rules-icon{background:#fef3e2}
 .tile-icon.tasks-icon{background:var(--sage-light)}
-.tile-icon.household-icon{background:var(--parchment)}
-.tile-wide{grid-column:1/-1}
 .tile h3{font-size:1.15rem;color:var(--bark);margin-bottom:6px}
 .tile p{font-size:13px;color:var(--muted);line-height:1.5}
 .tile-arrow{margin-top:16px;color:var(--terracotta);font-size:18px}
@@ -213,9 +227,12 @@ h1,h2,h3{font-family:'Lora',serif}
       <span>🔑</span><span><strong>Admin mode active.</strong> You can add and edit household content.</span>
     </div>
     <div class="welcome-block">
-      <p class="greeting">Good <span id="time-greeting">day</span>,</p>
-      <h2 id="welcome-address">Home</h2>
-      <div class="address-pill">🏡 <span id="address-display"></span></div>
+      <div>
+        <p class="greeting">Good <span id="time-greeting">day</span>,</p>
+        <h2 id="welcome-address">Home</h2>
+        <div class="address-pill">🏡 <span id="address-display"></span></div>
+      </div>
+      <button class="household-btn" onclick="showView('view-household')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20z"/><circle cx="4.6" cy="9.5" r="2.4"/><path d="M.8 19v-1.5a3.8 3.8 0 0 1 5.400-3.400A7 7 0 0 0 5 17.500V19z"/><circle cx="19.4" cy="9.5" r="2.4"/><path d="M23.2 19v-1.500a3.8 3.8 0 0 0-5.400-3.400A7 7 0 0 1 19 17.500V19z"/></svg><span id="household-btn-label">View household</span></button>
     </div>
     <div class="tiles">
       <div class="tile" onclick="showView('view-rules')">
@@ -228,12 +245,6 @@ h1,h2,h3{font-family:'Lora',serif}
         <div class="tile-icon tasks-icon">✅</div>
         <h3>Tasks</h3>
         <p>Shared tasks and rotas for your household</p>
-        <div class="tile-arrow">→</div>
-      </div>
-      <div class="tile tile-wide" onclick="showView('view-household')">
-        <div class="tile-icon household-icon">👥</div>
-        <h3 id="household-tile-title">View household</h3>
-        <p id="household-tile-desc">See who lives here</p>
         <div class="tile-arrow">→</div>
       </div>
     </div>
@@ -275,9 +286,23 @@ h1,h2,h3{font-family:'Lora',serif}
       <h2>Tasks</h2>
       <p>Shared jobs and whose turn is next</p>
     </div>
-    <div id="task-groups"></div>
-    <button class="add-dashed-btn admin-only" onclick="openTaskCategoryModal(null)">+ Add task category</button>
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" id="tab-due" onclick="setTaskTab('due')">Due soon</button>
+      <button class="tab" role="tab" id="tab-all" onclick="setTaskTab('all')">All</button>
+    </div>
+    <div id="due-list" class="tasks-list"></div>
+    <div id="all-tasks" style="display:none">
+      <div id="task-groups"></div>
+      <button class="add-dashed-btn admin-only" onclick="openTaskCategoryModal(null)">+ Add task category</button>
+    </div>
   </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-nav="home" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.500h3V21h5v-6h4v6h5v-9.500h3z"/></svg><span>Home</span></button>
+    <button class="nav-btn" data-nav="tasks" onclick="showView('view-tasks')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2.600 21.400 4l-7.200 7.200-1.400-1.400z"/><path d="m11.600 8.800 3.600 3.600-1.100 1.100-3.600-3.600z"/><path d="m9.700 10.700 3.600 3.600c-.4 3-2.300 5.600-4.800 7.200l-1.400-1.200 1.2-2.300-2.700 1.1-1.300-1.200 1.500-2.200-2.800.8-.9-.8c2-2.800 4.700-4.6 7.600-5z"/></svg><span>Tasks</span></button>
+    <button class="nav-btn" data-nav="rules" onclick="showView('view-rules')"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 10)"><rect x="6.500" y="3" width="11" height="6" rx="1.500"/><rect x="10.800" y="9" width="2.400" height="11" rx="1.200"/></g><rect x="2.500" y="20" width="11" height="2.200" rx="1"/></svg><span>Rules</span></button>
+    <button class="nav-btn" data-nav="household" onclick="showView('view-household')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20z"/><circle cx="4.6" cy="9.5" r="2.4"/><path d="M.8 19v-1.5a3.8 3.8 0 0 1 5.400-3.400A7 7 0 0 0 5 17.500V19z"/><circle cx="19.4" cy="9.5" r="2.4"/><path d="M23.2 19v-1.500a3.8 3.8 0 0 0-5.400-3.400A7 7 0 0 1 19 17.500V19z"/></svg><span>Household</span></button>
+  </nav>
 </div>
 
 <!-- MODAL: Admin auth -->
@@ -444,6 +469,7 @@ let pendingDeleteCatId = null;
 let pendingDeleteRuleId = null;
 let taskCategories = []; // local cache from server, tasks nested
 let openTaskId = null;
+let taskTab = 'due';
 let editTaskCatId = null;
 let editTaskId = null;
 let rotaDraft = [];      // { id, name, on } in the order shown in the task dialog
@@ -540,9 +566,13 @@ function showView(id, push = true) {
   currentView = id;
   document.getElementById('back-btn').style.display = viewHistory.length ? 'flex' : 'none';
   if (id === 'view-rules') renderCategories();
-  if (id === 'view-tasks') loadTasks();
+  const section = { 'view-dashboard': 'home', 'view-tasks': 'tasks', 'view-rules': 'rules', 'view-rules-list': 'rules', 'view-household': 'household' }[id];
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === section));
+  window.scrollTo(0, 0);
+  if (id === 'view-tasks') { setTaskTab('due'); loadTasks(); }
   if (id === 'view-household') loadMembers();
 }
+function goHome() { viewHistory = []; showView('view-dashboard', false); }
 function goBack() { if (!viewHistory.length) return; showView(viewHistory.pop(), false); }
 
 // ── ADMIN ──
@@ -552,8 +582,7 @@ function applyAdminClass() {
   document.getElementById('admin-banner').classList.toggle('visible', isAdmin);
   document.getElementById('switch-admin-btn').style.display = isAdmin ? 'none' : 'block';
   const householdLabel = isAdmin ? 'Manage household' : 'View household';
-  document.getElementById('household-tile-title').textContent = householdLabel;
-  document.getElementById('household-tile-desc').textContent = isAdmin ? 'Add, rename or remove household members' : 'See who lives here';
+  document.getElementById('household-btn-label').textContent = householdLabel;
   document.getElementById('household-title').textContent = householdLabel;
   document.getElementById('household-subtitle').textContent = isAdmin ? 'New tasks start their rota in this order' : 'Everyone in this household';
 }
@@ -893,13 +922,13 @@ document.getElementById('rule-text-input').addEventListener('keydown', e => { if
 
 // ── TASKS ──
 async function loadTasks() {
-  const box = document.getElementById('task-groups');
-  if (!taskCategories.length) box.textContent = 'Loading…';
+  const boxes = ['due-list', 'task-groups'].map(id => document.getElementById(id));
+  if (!taskCategories.length) boxes.forEach(box => box.textContent = 'Loading…');
   try {
     [taskCategories, members] = await Promise.all([api('GET', hh(`/tasks`)), api('GET', hh(`/members`))]);
     renderTasks();
   } catch (err) {
-    box.textContent = 'Could not load tasks.';
+    boxes.forEach(box => box.textContent = 'Could not load tasks.');
   }
 }
 
@@ -919,7 +948,7 @@ function dueDate(task) {
 const formatDate = date => date.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
 const periodText = t => t.periodCount === 1 ? `Every ${t.periodUnit.slice(0, -1)}` : `Every ${t.periodCount} ${t.periodUnit}`;
 
-function renderTask(t) {
+function renderTask(t, category) {
   const name = memberName(t.nextMemberId);
   const due = t.lastDone ? dueDate(t) : null;
   const overdue = due && due.toLocaleDateString('en-CA') < todayIso() ? '<span class="overdue-tag">OVERDUE</span>' : '';
@@ -928,6 +957,7 @@ function renderTask(t) {
     <div class="task-card${t.id === openTaskId ? ' open' : ''}" id="task-${t.id}">
       <div class="task-card-header" onclick="toggleTask(${t.id})">
         <div class="task-info">
+          ${category ? `<span class="task-cat">${esc(category.emoji)} ${esc(category.name)}</span>` : ''}
           <h4>${esc(t.name)}</h4>
           <span>Next: ${who}${due ? ` · due ${formatDate(due)}` : ''}${overdue}</span>
         </div>
@@ -955,7 +985,34 @@ function renderTask(t) {
     </div>`;
 }
 
+function setTaskTab(tab) {
+  taskTab = tab;
+  openTaskId = null;
+  renderTasks();
+}
+
+// Only the visible tab is filled, so each task's controls appear once on the page
 function renderTasks() {
+  const due = taskTab === 'due';
+  document.getElementById('tab-due').classList.toggle('active', due);
+  document.getElementById('tab-all').classList.toggle('active', !due);
+  document.getElementById('due-list').style.display = due ? '' : 'none';
+  document.getElementById('all-tasks').style.display = due ? 'none' : '';
+  document.getElementById(due ? 'task-groups' : 'due-list').innerHTML = '';
+  if (due) renderDueSoon();
+  else renderTaskGroups();
+}
+
+// Earliest deadline first; tasks never logged have no deadline yet, so go last
+function renderDueSoon() {
+  const time = t => t.lastDone ? dueDate(t).getTime() : Number.MAX_SAFE_INTEGER;
+  const rows = taskCategories.flatMap(category => category.tasks.map(task => ({ task, category })))
+    .sort((a, b) => time(a.task) - time(b.task));
+  document.getElementById('due-list').innerHTML = rows.map(r => renderTask(r.task, r.category)).join('')
+    || '<p style="color:var(--muted);font-size:14px">No tasks yet. An admin can add them under All.</p>';
+}
+
+function renderTaskGroups() {
   document.getElementById('task-groups').innerHTML = taskCategories.length
     ? taskCategories.map(c => `
         <section class="task-group">
@@ -966,7 +1023,7 @@ function renderTasks() {
               <button class="icon-btn danger" title="Delete category" onclick="openDeleteTaskCategory(${c.id})">🗑</button>
             </div>
           </div>
-          <div class="tasks-list">${c.tasks.map(renderTask).join('') || '<p style="color:var(--muted);font-size:14px">No tasks yet.</p>'}</div>
+          <div class="tasks-list">${c.tasks.map(t => renderTask(t)).join('') || '<p style="color:var(--muted);font-size:14px">No tasks yet.</p>'}</div>
           <button class="add-dashed-btn admin-only" style="border-radius:12px;padding:11px;margin-top:10px" onclick="openTaskModal(${c.id},null)">+ Add task</button>
         </section>`).join('')
     : '<p style="color:var(--muted);font-size:14px">No task categories yet. An admin can add one.</p>';
