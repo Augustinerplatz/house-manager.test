@@ -71,6 +71,8 @@ h1,h2,h3{font-family:'Lora',serif}
 .tile-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
 .tile-icon.rules-icon{background:#fef3e2}
 .tile-icon.tasks-icon{background:var(--sage-light)}
+.tile-icon.household-icon{background:var(--parchment)}
+.tile-wide{grid-column:1/-1}
 .tile h3{font-size:1.15rem;color:var(--bark);margin-bottom:6px}
 .tile p{font-size:13px;color:var(--muted);line-height:1.5}
 .tile-arrow{margin-top:16px;color:var(--terracotta);font-size:18px}
@@ -109,32 +111,42 @@ h1,h2,h3{font-family:'Lora',serif}
 .is-admin .rule-btns{display:flex}
 
 /* TASKS */
-.tasks-list{display:flex;flex-direction:column;gap:12px}
+.task-group{margin-bottom:24px}
+.task-group-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.task-group-header h3{font-size:1.15rem;color:var(--bark);min-width:0;overflow-wrap:anywhere}
+.group-btns{display:none;gap:2px;flex-shrink:0}
+.is-admin .group-btns{display:flex}
+.tasks-list{display:flex;flex-direction:column;gap:10px}
 .task-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color 0.15s}
 .task-card:hover{border-color:var(--bark-light)}
-.task-card-header{padding:18px 20px;display:flex;align-items:center;gap:14px;cursor:pointer}
-.task-icon{width:42px;height:42px;border-radius:10px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.task-card-header{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.task-info{min-width:0;overflow-wrap:anywhere}
 .task-info h4{font-size:15px;color:var(--bark);font-weight:500}
 .task-info span{font-size:12px;color:var(--muted)}
 .task-chevron{margin-left:auto;color:var(--muted);font-size:18px}
-
-/* SWEEP MODULE */
-.sweep-module{background:var(--parchment);border-top:1px solid var(--border);padding:20px;display:none}
-.sweep-display{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px}
-.sweep-display p{font-size:13px;color:var(--muted);margin-bottom:4px}
-.sweep-display h3{font-family:'Lora',serif;font-size:1.4rem;color:var(--bark)}
-.sweep-display .deadline{font-size:13px;color:var(--muted);margin-top:6px}
+.task-body{background:var(--parchment);border-top:1px solid var(--border);padding:18px;display:none}
+.task-card.open .task-body{display:block}
+.task-display{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px}
+.task-display p{font-size:13px;color:var(--muted);margin-bottom:4px}
+.task-display h3{font-size:1.4rem;color:var(--bark);margin-bottom:6px}
 .overdue-tag{display:inline-block;margin-left:8px;padding:1px 7px;border:1.5px solid var(--danger);border-radius:4px;color:var(--danger);font-size:11px;font-weight:600;letter-spacing:0.5px}
-.sweep-btn{padding:9px 18px;border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.15s;border:none}
-.sweep-btn-primary{background:var(--terracotta);color:white}
-.sweep-btn-primary:hover{background:var(--terracotta-dark)}
-.sweep-btn:disabled{opacity:0.45;cursor:not-allowed}
-.sweep-btn-secondary{background:none;border:1px solid var(--border);color:var(--muted)}
-.sweep-btn-secondary:hover{border-color:var(--bark-light);color:var(--bark)}
-.sweep-date-row{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
-.sweep-date-row input[type=date]{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--cream);color:var(--ink);outline:none}
-.sweep-date-row input[type=date]:focus{border-color:var(--terracotta)}
-.sweep-info{color:var(--muted);font-size:13px;padding:6px 0}
+.task-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.task-btn{padding:9px 18px;border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.15s;border:none}
+.task-btn-primary{background:var(--terracotta);color:white}
+.task-btn-primary:hover{background:var(--terracotta-dark)}
+.task-btn:disabled{opacity:0.45;cursor:not-allowed}
+.task-btn-secondary{background:none;border:1px solid var(--border);color:var(--muted)}
+.task-btn-secondary:hover{border-color:var(--bark-light);color:var(--bark)}
+.date-row{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.date-row input,.field select,.period-row input{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--warm-white);color:var(--ink);outline:none}
+.field select{width:100%}
+.period-row{display:flex;gap:8px}
+.field .period-row input{width:90px}
+.period-row select{flex:1}
+.rota-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border)}
+.rota-row label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;margin:0;font-size:14px;cursor:pointer;padding:6px 0;overflow-wrap:anywhere}
+.rota-row input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:var(--terracotta)}
+.rota-row .icon-btn:disabled{opacity:0.3;cursor:default}
 
 /* LOADING SPINNER */
 .loading-overlay{position:fixed;inset:0;background:rgba(253,246,236,0.85);display:flex;align-items:center;justify-content:center;z-index:200;display:none}
@@ -145,7 +157,7 @@ h1,h2,h3{font-family:'Lora',serif}
 /* MODALS */
 .modal-wrap{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:20px;background:rgba(44,26,14,0.35);z-index:100}
 .modal-wrap.open{display:flex}
-.modal{background:var(--card-bg);border-radius:16px;padding:28px;width:100%;max-width:420px}
+.modal{background:var(--card-bg);border-radius:16px;padding:28px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
 .modal h3{font-family:'Lora',serif;font-size:1.2rem;color:var(--bark);margin-bottom:6px}
 .modal>p{font-size:13px;color:var(--muted);margin-bottom:20px}
 .modal .field input{background:var(--warm-white)}
@@ -218,6 +230,12 @@ h1,h2,h3{font-family:'Lora',serif}
         <p>Shared tasks and rotas for your household</p>
         <div class="tile-arrow">→</div>
       </div>
+      <div class="tile tile-wide" onclick="showView('view-household')">
+        <div class="tile-icon household-icon">👥</div>
+        <h3 id="household-tile-title">View household</h3>
+        <p id="household-tile-desc">See who lives here</p>
+        <div class="tile-arrow">→</div>
+      </div>
     </div>
   </div>
 
@@ -241,23 +259,24 @@ h1,h2,h3{font-family:'Lora',serif}
     <button class="add-dashed-btn admin-only" style="border-radius:12px;padding:14px" onclick="openAddRule()">+ Add rule</button>
   </div>
 
-  <!-- MANAGE ROOMS (admin) -->
-  <div id="view-rooms" class="app-content" style="display:none">
+  <!-- HOUSEHOLD -->
+  <div id="view-household" class="app-content" style="display:none">
     <div class="screen-header">
-      <h2>Manage rooms</h2>
-      <p>The sweep rota follows this order. Use labels like "Room 1" rather than names.</p>
+      <h2 id="household-title">View household</h2>
+      <p id="household-subtitle"></p>
     </div>
-    <div class="rules-list" id="rooms-list"></div>
-    <button class="add-dashed-btn admin-only" style="border-radius:12px;padding:14px" onclick="openRoomModal(null)">+ Add room</button>
+    <div class="rules-list" id="members-list"></div>
+    <button class="add-dashed-btn admin-only" style="border-radius:12px;padding:14px" onclick="openMemberModal(null)">+ Add household member</button>
   </div>
 
   <!-- TASKS -->
   <div id="view-tasks" class="app-content" style="display:none">
     <div class="screen-header">
       <h2>Tasks</h2>
-      <p>Household tasks and rotas</p>
+      <p>Shared jobs and whose turn is next</p>
     </div>
-    <div class="tasks-list" id="tasks-list"></div>
+    <div id="task-groups"></div>
+    <button class="add-dashed-btn admin-only" onclick="openTaskCategoryModal(null)">+ Add task category</button>
   </div>
 </div>
 
@@ -315,15 +334,77 @@ h1,h2,h3{font-family:'Lora',serif}
   </div>
 </div>
 
-<!-- MODAL: Add / rename room -->
-<div class="modal-wrap" id="modal-room">
+<!-- MODAL: Add / edit household member -->
+<div class="modal-wrap" id="modal-member">
   <div class="modal">
-    <h3 id="modal-room-title">New room</h3>
-    <p>No personal details needed.</p>
-    <div class="field"><label>Room label</label><input type="text" id="room-name-input" placeholder="e.g. Room 1" maxlength="50"></div>
+    <h3 id="modal-member-title">New household member</h3>
+    <p>A first name or nickname is enough.</p>
+    <div class="field"><label>Name</label><input type="text" id="member-name-input" placeholder="e.g. Alex" maxlength="50" autocomplete="off"></div>
     <div class="modal-actions">
       <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
-      <button class="modal-btn modal-btn-save" onclick="saveRoom()">Save</button>
+      <button class="modal-btn modal-btn-save" onclick="saveMember()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Delete household member -->
+<div class="modal-wrap" id="modal-delete-member">
+  <div class="modal">
+    <h3>Delete household member</h3>
+    <p>This cannot be undone.</p>
+    <div class="confirm-msg" id="delete-member-msg"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
+      <button class="modal-btn modal-btn-danger" onclick="confirmDeleteMember()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Add / edit task category -->
+<div class="modal-wrap" id="modal-task-cat">
+  <div class="modal">
+    <h3 id="modal-task-cat-title">New task category</h3>
+    <p>For example a room or area of the house</p>
+    <div class="field"><label>Category name</label><input type="text" id="task-cat-name-input" placeholder="e.g. Kitchen, Garden…" maxlength="100"></div>
+    <div class="field"><label>Emoji</label><input type="text" id="task-cat-emoji-input" placeholder="🍳" maxlength="4" style="width:80px"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
+      <button class="modal-btn modal-btn-save" onclick="saveTaskCategory()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Add / edit task -->
+<div class="modal-wrap" id="modal-task">
+  <div class="modal">
+    <h3 id="modal-task-title">New task</h3>
+    <p>Set how often it's due and who takes turns</p>
+    <div class="field"><label>Task name</label><input type="text" id="task-name-input" placeholder="e.g. Mow the lawn" maxlength="100"></div>
+    <div class="field"><label>Category</label><select id="task-cat-select"></select></div>
+    <div class="field"><label>Must be done at least every</label>
+      <div class="period-row">
+        <input type="number" id="task-period-input" min="1" max="999" step="1" inputmode="numeric">
+        <select id="task-unit-select"><option value="days">days</option><option value="weeks">weeks</option><option value="months">months</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Rota: tick who takes part, arrows set the order</label><div id="task-rota"></div></div>
+    <div class="modal-error" id="modal-task-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
+      <button class="modal-btn modal-btn-save" onclick="saveTask()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Delete task or task category -->
+<div class="modal-wrap" id="modal-delete-task">
+  <div class="modal">
+    <h3 id="modal-delete-task-title">Delete task</h3>
+    <p>This cannot be undone.</p>
+    <div class="confirm-msg" id="delete-task-msg"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
+      <button class="modal-btn modal-btn-danger" onclick="confirmDeleteTask()">Delete</button>
     </div>
   </div>
 </div>
@@ -349,8 +430,9 @@ const API = 'https://house-manager-test-backend.onrender.com/api';
 let household = null;   // household id (address string)
 let token = null;       // sign-in token; the password itself isn't kept
 let adminToken = null;  // only set while in admin mode
-let members = [];       // rota entries, for the Manage rooms screen
+let members = [];       // household members
 let editMemberId = null;
+let pendingDeleteMemberId = null;
 let isAdmin = false;
 let currentView = 'view-dashboard';
 let viewHistory = [];
@@ -360,7 +442,12 @@ let editCatId = null;
 let editRuleId = null;
 let pendingDeleteCatId = null;
 let pendingDeleteRuleId = null;
-let sweepState = null;  // { currentMemberIndex, lastSweptDate, members[] }
+let taskCategories = []; // local cache from server, tasks nested
+let openTaskId = null;
+let editTaskCatId = null;
+let editTaskId = null;
+let rotaDraft = [];      // { id, name, on } in the order shown in the task dialog
+let pendingTaskDelete = null; // API path
 
 // ── HELPERS ──
 function showLoading(){ document.getElementById('loading-overlay').classList.add('visible') }
@@ -432,7 +519,7 @@ function showLoginError(msg) {
 }
 function doLogout() {
   household = null; token = null; adminToken = null; isAdmin = false; viewHistory = [];
-  categories = []; members = []; sweepState = null;
+  categories = []; members = []; taskCategories = []; openTaskId = null;
   closeModals();
   document.getElementById('login-error').style.display = 'none';
   document.getElementById('login-address').value = '';
@@ -453,8 +540,8 @@ function showView(id, push = true) {
   currentView = id;
   document.getElementById('back-btn').style.display = viewHistory.length ? 'flex' : 'none';
   if (id === 'view-rules') renderCategories();
-  if (id === 'view-tasks') renderTasks();
-  if (id === 'view-rooms') loadMembers();
+  if (id === 'view-tasks') loadTasks();
+  if (id === 'view-household') loadMembers();
 }
 function goBack() { if (!viewHistory.length) return; showView(viewHistory.pop(), false); }
 
@@ -464,12 +551,17 @@ function applyAdminClass() {
   document.getElementById('admin-badge').classList.toggle('visible', isAdmin);
   document.getElementById('admin-banner').classList.toggle('visible', isAdmin);
   document.getElementById('switch-admin-btn').style.display = isAdmin ? 'none' : 'block';
+  const householdLabel = isAdmin ? 'Manage household' : 'View household';
+  document.getElementById('household-tile-title').textContent = householdLabel;
+  document.getElementById('household-tile-desc').textContent = isAdmin ? 'Add, rename or remove household members' : 'See who lives here';
+  document.getElementById('household-title').textContent = householdLabel;
+  document.getElementById('household-subtitle').textContent = isAdmin ? 'New tasks start their rota in this order' : 'Everyone in this household';
 }
 function exitAdmin() {
   isAdmin = false; adminToken = null; applyAdminClass();
-  if (currentView === 'view-rooms') goBack();
   if (currentView === 'view-rules') renderCategories();
   if (currentView === 'view-rules-list') renderRules(currentCategoryIndex);
+  if (currentView === 'view-tasks') renderTasks();
 }
 function openAdminModal() {
   // Check if admin password exists on server-side data we fetched at login
@@ -497,6 +589,7 @@ async function submitAdminPassword() {
     applyAdminClass();
     if (currentView === 'view-rules') renderCategories();
     if (currentView === 'view-rules-list') renderRules(currentCategoryIndex);
+    if (currentView === 'view-tasks') renderTasks();
   } catch (err) {
     document.getElementById('modal-admin-error').textContent =
       err.status === 429 ? err.message : err.status === 403 ? 'Incorrect admin password.' : 'Could not connect. Please try again.';
@@ -716,32 +809,35 @@ async function confirmDeleteRule() {
   }
 }
 
-// ── ROOMS ──
+// ── HOUSEHOLD MEMBERS ──
 async function loadMembers() {
+  const list = document.getElementById('members-list');
+  list.textContent = 'Loading…';
   try {
     members = await api('GET', hh(`/members`));
-    renderRooms();
+    renderMembers();
   } catch (err) {
-    document.getElementById('rooms-list').textContent = 'Could not load rooms.';
+    list.textContent = 'Could not load household members.';
   }
 }
-function renderRooms() {
-  document.getElementById('rooms-list').innerHTML = members.length
+// Edit buttons are hidden by CSS unless in admin mode
+function renderMembers() {
+  document.getElementById('members-list').innerHTML = members.length
     ? members.map((m, i) => `
         <div class="rule-item">
           <div class="rule-bullet"></div>
           <div class="rule-text">${esc(m.name)}${m.active ? '' : ' <em style="color:var(--muted)">(paused)</em>'}</div>
           <div class="rule-btns">
-            <button class="icon-btn" title="Move up" onclick="moveRoom(${i},-1)" ${i === 0 ? 'disabled style="opacity:0.3"' : ''}>↑</button>
-            <button class="icon-btn" title="Move down" onclick="moveRoom(${i},1)" ${i === members.length - 1 ? 'disabled style="opacity:0.3"' : ''}>↓</button>
-            <button class="icon-btn" title="${m.active ? 'Pause' : 'Resume'}" onclick="toggleRoom(${m.id})">${m.active ? '⏸' : '▶'}</button>
-            <button class="icon-btn" title="Rename" onclick="openRoomModal(${m.id})">✏️</button>
-            <button class="icon-btn danger" title="Delete" onclick="deleteRoom(${m.id})">🗑</button>
+            <button class="icon-btn" title="Move up" onclick="moveMember(${i},-1)" ${i === 0 ? 'disabled style="opacity:0.3"' : ''}>↑</button>
+            <button class="icon-btn" title="Move down" onclick="moveMember(${i},1)" ${i === members.length - 1 ? 'disabled style="opacity:0.3"' : ''}>↓</button>
+            <button class="icon-btn" title="${m.active ? 'Pause' : 'Resume'}" onclick="toggleMember(${m.id})">${m.active ? '⏸' : '▶'}</button>
+            <button class="icon-btn" title="Edit name" onclick="openMemberModal(${m.id})">✏️</button>
+            <button class="icon-btn danger" title="Delete" onclick="openDeleteMember(${m.id})">🗑</button>
           </div>
         </div>`).join('')
-    : `<p style="color:var(--muted);font-size:14px;padding:8px 0">No rooms yet. Add one below.</p>`;
+    : `<p style="color:var(--muted);font-size:14px;padding:8px 0">No household members yet.</p>`;
 }
-async function changeRooms(request) {
+async function changeMembers(request) {
   showLoading();
   try {
     await request();
@@ -753,36 +849,40 @@ async function changeRooms(request) {
   }
   if (household) await loadMembers();
 }
-function openRoomModal(id) {
+function openMemberModal(id) {
   editMemberId = id;
-  const room = members.find(m => m.id === id);
-  document.getElementById('modal-room-title').textContent = room ? 'Rename room' : 'New room';
-  document.getElementById('room-name-input').value = room ? room.name : '';
-  document.getElementById('modal-room').classList.add('open');
-  setTimeout(() => document.getElementById('room-name-input').focus(), 100);
+  const person = members.find(m => m.id === id);
+  document.getElementById('modal-member-title').textContent = person ? 'Edit name' : 'New household member';
+  document.getElementById('member-name-input').value = person ? person.name : '';
+  document.getElementById('modal-member').classList.add('open');
+  setTimeout(() => document.getElementById('member-name-input').focus(), 100);
 }
-function saveRoom() {
-  const name = document.getElementById('room-name-input').value.trim();
+function saveMember() {
+  const name = document.getElementById('member-name-input').value.trim();
   if (!name) return;
-  changeRooms(() => editMemberId === null
+  changeMembers(() => editMemberId === null
     ? api('POST', hh(`/members`), { name })
     : api('PUT', hh(`/members/${editMemberId}`), { name }));
 }
-function toggleRoom(id) {
-  const room = members.find(m => m.id === id);
-  changeRooms(() => api('PUT', hh(`/members/${id}`), { active: !room.active }));
+function toggleMember(id) {
+  const person = members.find(m => m.id === id);
+  changeMembers(() => api('PUT', hh(`/members/${id}`), { active: !person.active }));
 }
-function moveRoom(i, step) {
+function moveMember(i, step) {
   const ids = members.map(m => m.id);
   [ids[i], ids[i + step]] = [ids[i + step], ids[i]];
-  changeRooms(() => api('PUT', hh(`/members/order`), { ids }));
+  changeMembers(() => api('PUT', hh(`/members/order`), { ids }));
 }
-function deleteRoom(id) {
-  const room = members.find(m => m.id === id);
-  if (!confirm(`Delete "${room.name}" from the rota?`)) return;
-  changeRooms(() => api('DELETE', hh(`/members/${id}`)));
+function openDeleteMember(id) {
+  pendingDeleteMemberId = id;
+  const person = members.find(m => m.id === id);
+  document.getElementById('delete-member-msg').textContent = `"${person.name}" will be removed from the household and its rotas.`;
+  document.getElementById('modal-delete-member').classList.add('open');
 }
-document.getElementById('room-name-input').addEventListener('keydown', e => { if (e.key === 'Enter') saveRoom(); });
+function confirmDeleteMember() {
+  changeMembers(() => api('DELETE', hh(`/members/${pendingDeleteMemberId}`)));
+}
+document.getElementById('member-name-input').addEventListener('keydown', e => { if (e.key === 'Enter') saveMember(); });
 
 // ── MODALS ──
 function closeModals() { document.querySelectorAll('.modal-wrap').forEach(m => m.classList.remove('open')); }
@@ -792,140 +892,210 @@ document.getElementById('cat-name-input').addEventListener('keydown', e => { if 
 document.getElementById('rule-text-input').addEventListener('keydown', e => { if (e.key === 'Enter') saveRule(); });
 
 // ── TASKS ──
-const TASKS_CONFIG = [
-  { id: 'kitchen-sweep', name: 'Kitchen Sweep', icon: '🧹', desc: 'Daily rotation — who sweeps next?' }
-];
+async function loadTasks() {
+  const box = document.getElementById('task-groups');
+  if (!taskCategories.length) box.textContent = 'Loading…';
+  try {
+    [taskCategories, members] = await Promise.all([api('GET', hh(`/tasks`)), api('GET', hh(`/members`))]);
+    renderTasks();
+  } catch (err) {
+    box.textContent = 'Could not load tasks.';
+  }
+}
+
+const findTask = id => taskCategories.flatMap(c => c.tasks).find(t => t.id === id);
+const memberName = id => members.find(m => m.id === id)?.name;
+
+// Dates are handled as YYYY-MM-DD in the visitor's own timezone
+const todayIso = () => new Date().toLocaleDateString('en-CA');
+function dueDate(task) {
+  const [y, m, d] = task.lastDone.split('-').map(Number);
+  const n = task.periodCount;
+  if (task.periodUnit !== 'months') return new Date(y, m - 1, d + n * (task.periodUnit === 'weeks' ? 7 : 1));
+  // A month after 31 January is the end of February, not early March
+  const lastDay = new Date(y, m - 1 + n + 1, 0).getDate();
+  return new Date(y, m - 1 + n, Math.min(d, lastDay));
+}
+const formatDate = date => date.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+const periodText = t => t.periodCount === 1 ? `Every ${t.periodUnit.slice(0, -1)}` : `Every ${t.periodCount} ${t.periodUnit}`;
+
+function renderTask(t) {
+  const name = memberName(t.nextMemberId);
+  const due = t.lastDone ? dueDate(t) : null;
+  const overdue = due && due.toLocaleDateString('en-CA') < todayIso() ? '<span class="overdue-tag">OVERDUE</span>' : '';
+  const who = name ? esc(name) : 'No one on the rota';
+  return `
+    <div class="task-card${t.id === openTaskId ? ' open' : ''}" id="task-${t.id}">
+      <div class="task-card-header" onclick="toggleTask(${t.id})">
+        <div class="task-info">
+          <h4>${esc(t.name)}</h4>
+          <span>Next: ${who}${due ? ` · due ${formatDate(due)}` : ''}${overdue}</span>
+        </div>
+        <span class="task-chevron">›</span>
+      </div>
+      <div class="task-body">
+        <div class="task-display">
+          <p>Next turn:</p>
+          <h3>${who}</h3>
+          <p>${periodText(t)}</p>
+          <p>Last done: ${t.lastDone ? formatDate(new Date(t.lastDone + 'T00:00')) : 'not yet logged'}</p>
+          <p>Deadline: ${due ? formatDate(due) : '—'}${overdue}</p>
+        </div>
+        <div class="task-actions">
+          <button class="task-btn task-btn-primary" id="log-btn-${t.id}" onclick="showDatePicker(${t.id})" ${name ? '' : 'disabled'}>Log as done</button>
+          <div class="date-row" id="date-row-${t.id}">
+            <input type="date" id="date-input-${t.id}" max="${todayIso()}" aria-label="Date done">
+            <button class="task-btn task-btn-primary" onclick="logDone(${t.id})">Submit</button>
+            <button class="task-btn task-btn-secondary" onclick="renderTasks()">Cancel</button>
+          </div>
+          <button class="task-btn task-btn-secondary admin-only" onclick="openTaskModal(${t.categoryId},${t.id})">Edit task</button>
+          <button class="task-btn task-btn-secondary admin-only" onclick="openDeleteTask(${t.id})">Delete</button>
+        </div>
+      </div>
+    </div>`;
+}
 
 function renderTasks() {
-  document.getElementById('tasks-list').innerHTML = TASKS_CONFIG.map(t => `
-    <div class="task-card" id="task-card-${t.id}">
-      <div class="task-card-header" onclick="toggleTask('${t.id}')">
-        <div class="task-icon">${t.icon}</div>
-        <div class="task-info"><h4>${t.name}</h4><span>${t.desc}</span></div>
-        <span class="task-chevron" id="chevron-${t.id}">›</span>
-      </div>
-      <div class="sweep-module" id="sweep-module-${t.id}">
-        <div class="sweep-display">
-          <p>Next to sweep the kitchen floor:</p>
-          <h3 id="sweep-name-${t.id}">Loading…</h3>
-          <div class="deadline">Deadline: <span id="sweep-deadline-${t.id}">—</span><span id="sweep-overdue-${t.id}"></span></div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="sweep-btn sweep-btn-primary" id="sweep-log-btn-${t.id}" onclick="showSweepPicker('${t.id}')">Log a new sweep</button>
-          <button class="sweep-btn sweep-btn-secondary admin-only" onclick="showView('view-rooms')">Manage rooms</button>
-        </div>
-        <div id="sweep-picker-${t.id}" style="display:none;margin-top:10px">
-          <div class="sweep-date-row">
-            <input type="date" id="sweep-date-input-${t.id}" max="${new Date().toLocaleDateString('en-CA')}">
-            <button class="sweep-btn sweep-btn-primary" onclick="submitSweep('${t.id}')">Submit</button>
-            <button class="sweep-btn sweep-btn-secondary" onclick="hideSweepPicker('${t.id}')">Cancel</button>
+  document.getElementById('task-groups').innerHTML = taskCategories.length
+    ? taskCategories.map(c => `
+        <section class="task-group">
+          <div class="task-group-header">
+            <h3>${esc(c.emoji)} ${esc(c.name)}</h3>
+            <div class="group-btns">
+              <button class="icon-btn" title="Edit category" onclick="openTaskCategoryModal(${c.id})">✏️</button>
+              <button class="icon-btn danger" title="Delete category" onclick="openDeleteTaskCategory(${c.id})">🗑</button>
+            </div>
           </div>
-        </div>
-        <div id="sweep-status-${t.id}" class="sweep-info" style="display:none">Saving…</div>
-      </div>
-    </div>`).join('');
+          <div class="tasks-list">${c.tasks.map(renderTask).join('') || '<p style="color:var(--muted);font-size:14px">No tasks yet.</p>'}</div>
+          <button class="add-dashed-btn admin-only" style="border-radius:12px;padding:11px;margin-top:10px" onclick="openTaskModal(${c.id},null)">+ Add task</button>
+        </section>`).join('')
+    : '<p style="color:var(--muted);font-size:14px">No task categories yet. An admin can add one.</p>';
 }
 
 function toggleTask(id) {
-  const mod = document.getElementById(`sweep-module-${id}`);
-  const chev = document.getElementById(`chevron-${id}`);
-  const open = mod.style.display === 'block';
-  mod.style.display = open ? 'none' : 'block';
-  chev.textContent = open ? '›' : '‹';
-  if (!open && id === 'kitchen-sweep') loadSweepData(id);
+  openTaskId = openTaskId === id ? null : id;
+  renderTasks();
+}
+function showDatePicker(id) {
+  document.getElementById(`date-row-${id}`).style.display = 'flex';
+  document.getElementById(`log-btn-${id}`).style.display = 'none';
+  document.getElementById(`date-input-${id}`).value = todayIso();
 }
 
-// ── SWEEP ──
-function sweepGetDeadline(dateStr) {
-  const months = { January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11 };
-  const parts = dateStr.split(' ');
-  const d = new Date(parts[2], months[parts[1]], parseInt(parts[0]));
-  d.setDate(d.getDate() + 3);
-  return `${d.getDate()} ${d.toLocaleDateString('en-US', { month: 'short' })} ${d.getFullYear()}`;
-}
-function sweepUpdateOverdue(dl, spanId) {
-  const sm = { Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11 };
-  const p = dl.split(' ');
-  const dd = new Date(p[2], sm[p[1]], parseInt(p[0]));
-  const td = new Date(); td.setHours(0, 0, 0, 0);
-  document.getElementById(spanId).innerHTML = dd < td ? `<span class="overdue-tag">OVERDUE</span>` : '';
-}
-
-async function loadSweepData(id) {
-  document.getElementById(`sweep-name-${id}`).textContent = 'Loading…';
-  const logBtn = document.getElementById(`sweep-log-btn-${id}`);
-  logBtn.disabled = true;
-  hideSweepPicker(id);
+// Save, close any dialog, then show what the server now holds
+async function changeTasks(request) {
+  showLoading();
   try {
-    sweepState = await api('GET', hh(`/sweep`));
-    const { members, currentMemberIndex, lastSweptDate } = sweepState;
-
-    if (!members || members.length === 0) {
-      document.getElementById(`sweep-name-${id}`).textContent = 'No rooms set up yet';
-      document.getElementById(`sweep-deadline-${id}`).textContent = '—';
-      return;
-    }
-
-    logBtn.disabled = false;
-    const member = members[currentMemberIndex % members.length];
-    document.getElementById(`sweep-name-${id}`).textContent = member.name;
-
-    if (lastSweptDate) {
-      const deadline = sweepGetDeadline(lastSweptDate);
-      document.getElementById(`sweep-deadline-${id}`).textContent = deadline;
-      sweepUpdateOverdue(deadline, `sweep-overdue-${id}`);
-    } else {
-      document.getElementById(`sweep-deadline-${id}`).textContent = 'Not yet logged';
-    }
+    await request();
+    closeModals();
   } catch (err) {
-    document.getElementById(`sweep-name-${id}`).textContent = 'Could not load';
+    alert(err.status === 409 ? err.message : 'Could not save the change. Please try again.');
+  } finally {
+    hideLoading();
   }
+  if (household) await loadTasks();
 }
 
-function showSweepPicker(id) {
-  document.getElementById(`sweep-picker-${id}`).style.display = 'block';
-  document.getElementById(`sweep-log-btn-${id}`).style.display = 'none';
-}
-function hideSweepPicker(id) {
-  document.getElementById(`sweep-picker-${id}`).style.display = 'none';
-  document.getElementById(`sweep-log-btn-${id}`).style.display = 'inline-block';
-  document.getElementById(`sweep-date-input-${id}`).value = '';
+function logDone(id) {
+  const date = document.getElementById(`date-input-${id}`).value;
+  if (!date || date > todayIso()) { alert('Please pick today or an earlier date'); return; }
+  changeTasks(() => api('POST', hh(`/tasks/${id}/done`), { date, memberId: findTask(id).nextMemberId }));
 }
 
-async function submitSweep(id) {
-  const input = document.getElementById(`sweep-date-input-${id}`).value;
-  if (!input) { alert('Please pick a date'); return; }
+// Task categories
+function openTaskCategoryModal(id) {
+  editTaskCatId = id;
+  const cat = taskCategories.find(c => c.id === id);
+  document.getElementById('modal-task-cat-title').textContent = cat ? 'Edit task category' : 'New task category';
+  document.getElementById('task-cat-name-input').value = cat ? cat.name : '';
+  document.getElementById('task-cat-emoji-input').value = cat ? cat.emoji : '';
+  document.getElementById('modal-task-cat').classList.add('open');
+  setTimeout(() => document.getElementById('task-cat-name-input').focus(), 100);
+}
+function saveTaskCategory() {
+  const name = document.getElementById('task-cat-name-input').value.trim();
+  const emoji = document.getElementById('task-cat-emoji-input').value.trim() || '📁';
+  if (!name) return;
+  changeTasks(() => editTaskCatId === null
+    ? api('POST', hh(`/task-categories`), { name, emoji })
+    : api('PUT', hh(`/task-categories/${editTaskCatId}`), { name, emoji }));
+}
+function openDeleteTaskCategory(id) {
+  const cat = taskCategories.find(c => c.id === id);
+  const n = cat.tasks.length;
+  openDelete('Delete task category', `"${cat.name}" and ${n} task${n !== 1 ? 's' : ''} inside it will be permanently deleted.`, `/task-categories/${id}`);
+}
 
-  const statusEl = document.getElementById(`sweep-status-${id}`);
-  statusEl.style.display = 'block'; statusEl.textContent = 'Saving…';
-
-  const d = new Date(input);
-  const fmt = `${d.getDate()} ${d.toLocaleDateString('en-US', { month: 'long' })} ${d.getFullYear()}`;
-
-  try {
-    sweepState = await api('GET', hh(`/sweep`));
-    const members = sweepState.members;
-    if (!members.length) { statusEl.style.display = 'none'; loadSweepData(id); return; }
-    const newIndex = (sweepState.currentMemberIndex + 1) % members.length;
-
-    await api('POST', hh(`/sweep`), {
-      currentMemberIndex: newIndex,
-      lastSweptDate: fmt
-    });
-    sweepState.currentMemberIndex = newIndex;
-    sweepState.lastSweptDate = fmt;
-
-    const member = members[newIndex];
-    const deadline = sweepGetDeadline(fmt);
-    document.getElementById(`sweep-name-${id}`).textContent = member.name;
-    document.getElementById(`sweep-deadline-${id}`).textContent = deadline;
-    sweepUpdateOverdue(deadline, `sweep-overdue-${id}`);
-    hideSweepPicker(id);
-  } catch (err) {
-    alert('Failed to save. Please try again.');
+// Tasks
+function openTaskModal(categoryId, taskId) {
+  editTaskId = taskId;
+  const task = findTask(taskId);
+  // A new task starts with everyone; an existing one lists its rota first, in order
+  const onRota = task ? task.memberIds.map(id => members.find(m => m.id === id)).filter(Boolean) : members;
+  rotaDraft = [
+    ...onRota.map(m => ({ id: m.id, name: m.name, on: true })),
+    ...members.filter(m => !onRota.includes(m)).map(m => ({ id: m.id, name: m.name, on: false }))
+  ];
+  document.getElementById('modal-task-title').textContent = task ? 'Edit task' : 'New task';
+  document.getElementById('task-name-input').value = task ? task.name : '';
+  document.getElementById('task-cat-select').innerHTML = taskCategories
+    .map(c => `<option value="${c.id}">${esc(c.emoji)} ${esc(c.name)}</option>`).join('');
+  document.getElementById('task-cat-select').value = categoryId;
+  document.getElementById('task-period-input').value = task ? task.periodCount : 1;
+  document.getElementById('task-unit-select').value = task ? task.periodUnit : 'weeks';
+  document.getElementById('modal-task-error').style.display = 'none';
+  renderRota();
+  document.getElementById('modal-task').classList.add('open');
+  setTimeout(() => document.getElementById('task-name-input').focus(), 100);
+}
+function renderRota() {
+  document.getElementById('task-rota').innerHTML = rotaDraft.length
+    ? rotaDraft.map((r, i) => `
+        <div class="rota-row">
+          <label><input type="checkbox" ${r.on ? 'checked' : ''} onchange="rotaDraft[${i}].on=this.checked">${esc(r.name)}${members.find(m => m.id === r.id).active ? '' : ' (paused)'}</label>
+          <button type="button" class="icon-btn" title="Move up" onclick="moveInRota(${i},-1)" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="icon-btn" title="Move down" onclick="moveInRota(${i},1)" ${i === rotaDraft.length - 1 ? 'disabled' : ''}>↓</button>
+        </div>`).join('')
+    : '<p style="color:var(--muted);font-size:13px">Add household members first.</p>';
+}
+function moveInRota(i, step) {
+  [rotaDraft[i], rotaDraft[i + step]] = [rotaDraft[i + step], rotaDraft[i]];
+  renderRota();
+}
+function saveTask() {
+  const body = {
+    categoryId: Number(document.getElementById('task-cat-select').value),
+    name: document.getElementById('task-name-input').value.trim(),
+    periodCount: Number(document.getElementById('task-period-input').value),
+    periodUnit: document.getElementById('task-unit-select').value,
+    memberIds: rotaDraft.filter(r => r.on).map(r => r.id)
+  };
+  const error = !body.name ? 'Please give the task a name.'
+    : !Number.isInteger(body.periodCount) || body.periodCount < 1 || body.periodCount > 999 ? 'Enter a whole number from 1 to 999.'
+    : '';
+  if (error) {
+    const el = document.getElementById('modal-task-error');
+    el.textContent = error; el.style.display = 'block';
+    return;
   }
-  statusEl.style.display = 'none';
+  changeTasks(() => editTaskId === null
+    ? api('POST', hh(`/tasks`), body)
+    : api('PUT', hh(`/tasks/${editTaskId}`), body));
 }
+function openDeleteTask(id) {
+  openDelete('Delete task', `"${findTask(id).name}" and its rota will be permanently deleted.`, `/tasks/${id}`);
+}
+function openDelete(title, message, path) {
+  pendingTaskDelete = path;
+  document.getElementById('modal-delete-task-title').textContent = title;
+  document.getElementById('delete-task-msg').textContent = message;
+  document.getElementById('modal-delete-task').classList.add('open');
+}
+function confirmDeleteTask() {
+  changeTasks(() => api('DELETE', hh(pendingTaskDelete)));
+}
+document.getElementById('task-cat-name-input').addEventListener('keydown', e => { if (e.key === 'Enter') saveTaskCategory(); });
+document.getElementById('task-name-input').addEventListener('keydown', e => { if (e.key === 'Enter') saveTask(); });
 </script>
 </body>
 </html>
